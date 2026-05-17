@@ -5,6 +5,7 @@ import { storyFixtures } from "@/data/storyFixtures";
 import type {
   ChoiceRecord,
   ExtractedStoryData,
+  FavoriteHistoricalBackground,
   GraphData,
   GraphEdge,
   Node,
@@ -15,6 +16,16 @@ import type {
 
 interface StoryStore extends StoryState {
   currentNode: Node | undefined;
+  favorites: FavoriteHistoricalBackground[];
+  selectedFavoriteId: string | null;
+  isFavoritesOpen: boolean;
+  hydrateFavorites: () => void;
+  openFavorites: () => void;
+  closeFavorites: () => void;
+  selectFavorite: (favoriteId: string) => void;
+  addFavorite: (favorite: FavoriteHistoricalBackground) => boolean;
+  removeFavorite: (favoriteId: string) => void;
+  updateFavoriteNote: (favoriteId: string, note: string) => void;
   setActivePage: (page: StoryState["activePage"]) => void;
   loadStoryFixture: (fixture: StoryFixture) => void;
   setExtractedStoryData: (data: ExtractedStoryData | null) => void;
@@ -30,9 +41,32 @@ interface StoryStore extends StoryState {
 }
 
 const defaultFixture = storyFixtures.caocao;
+const favoritesStorageKey = "zhiju-historical-background-favorites-v1";
 
 const getNodeById = (nodes: Node[], nodeId: string) =>
   nodes.find((node) => node.nodeId === nodeId);
+
+const persistFavorites = (favorites: FavoriteHistoricalBackground[]) => {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  window.localStorage.setItem(favoritesStorageKey, JSON.stringify(favorites));
+};
+
+const readFavorites = (): FavoriteHistoricalBackground[] => {
+  if (typeof window === "undefined") {
+    return [];
+  }
+
+  try {
+    const raw = window.localStorage.getItem(favoritesStorageKey);
+    const parsed = raw ? (JSON.parse(raw) as FavoriteHistoricalBackground[]) : [];
+    return Array.isArray(parsed) ? parsed.filter((item) => item?.id) : [];
+  } catch {
+    return [];
+  }
+};
 
 const buildGraphFromChoices = (
   nodes: Node[],
@@ -100,6 +134,86 @@ const createInitialState = (fixture: StoryFixture = defaultFixture): StoryState 
 export const useStoryStore = create<StoryStore>((set, get) => ({
   ...createInitialState(),
   currentNode: getNodeById(defaultFixture.nodes, defaultFixture.story.entryNodeId),
+  favorites: [],
+  selectedFavoriteId: null,
+  isFavoritesOpen: false,
+
+  hydrateFavorites: () => {
+    const favorites = readFavorites();
+    set(({ selectedFavoriteId }) => ({
+      favorites,
+      selectedFavoriteId:
+        selectedFavoriteId && favorites.some((item) => item.id === selectedFavoriteId)
+          ? selectedFavoriteId
+          : favorites[0]?.id ?? null
+    }));
+  },
+
+  openFavorites: () => {
+    const { favorites, selectedFavoriteId } = get();
+    set({
+      isFavoritesOpen: true,
+      selectedFavoriteId:
+        selectedFavoriteId && favorites.some((item) => item.id === selectedFavoriteId)
+          ? selectedFavoriteId
+          : favorites[0]?.id ?? null
+    });
+  },
+
+  closeFavorites: () => {
+    set({ isFavoritesOpen: false });
+  },
+
+  selectFavorite: (favoriteId) => {
+    set(({ favorites }) => ({
+      selectedFavoriteId: favorites.some((item) => item.id === favoriteId)
+        ? favoriteId
+        : favorites[0]?.id ?? null
+    }));
+  },
+
+  addFavorite: (favorite) => {
+    const { favorites } = get();
+    const existing = favorites.find((item) => item.id === favorite.id);
+
+    if (existing) {
+      set({
+        isFavoritesOpen: true,
+        selectedFavoriteId: existing.id
+      });
+      return false;
+    }
+
+    const nextFavorites = [favorite, ...favorites].slice(0, 80);
+    persistFavorites(nextFavorites);
+    set({
+      favorites: nextFavorites,
+      selectedFavoriteId: favorite.id
+    });
+    return true;
+  },
+
+  removeFavorite: (favoriteId) => {
+    const { favorites, selectedFavoriteId } = get();
+    const nextFavorites = favorites.filter((item) => item.id !== favoriteId);
+    persistFavorites(nextFavorites);
+
+    set({
+      favorites: nextFavorites,
+      selectedFavoriteId:
+        selectedFavoriteId === favoriteId
+          ? nextFavorites[0]?.id ?? null
+          : selectedFavoriteId
+    });
+  },
+
+  updateFavoriteNote: (favoriteId, note) => {
+    const nextFavorites = get().favorites.map((item) =>
+      item.id === favoriteId ? { ...item, note } : item
+    );
+    persistFavorites(nextFavorites);
+    set({ favorites: nextFavorites });
+  },
 
   setActivePage: (page) => {
     set({ activePage: page });

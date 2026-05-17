@@ -286,7 +286,6 @@ export function SimulatorClient({ onViewGraphCompare }: SimulatorClientProps) {
           onClick={handleHistoricalChoice}
           className="min-h-36 rounded-lg border border-red-300/30 bg-red-900 px-6 py-6 text-left text-xl font-semibold leading-8 text-red-50 shadow-xl shadow-red-950/20 transition hover:bg-red-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span className="mb-3 block text-sm font-medium text-red-200">历史线</span>
           {currentNode.historical_choice}
         </button>
 
@@ -296,7 +295,6 @@ export function SimulatorClient({ onViewGraphCompare }: SimulatorClientProps) {
           onClick={handleIfChoice}
           className="min-h-36 rounded-lg border border-blue-300/30 bg-blue-900 px-6 py-6 text-left text-xl font-semibold leading-8 text-blue-50 shadow-xl shadow-blue-950/20 transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <span className="mb-3 block text-sm font-medium text-blue-200">IF 线</span>
           {currentNode.fictional_choice}
         </button>
       </div>

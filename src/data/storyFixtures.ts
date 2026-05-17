@@ -1,5 +1,6 @@
 import {
   initialGraphData as caocaoGraphData,
+  caocaoStoryTree,
   mockCharacters as caocaoCharacters,
   mockNodes as caocaoNodes,
   mockStory as caocaoStory
@@ -505,6 +506,7 @@ export const storyFixtures = {
     story: caocaoStory,
     characters: caocaoCharacters,
     nodes: caocaoNodes,
+    storyTree: caocaoStoryTree,
     initialGraphData: caocaoGraphData,
     keywords: ["caocao", "曹操", "赤壁", "chibi", "三国"]
   },

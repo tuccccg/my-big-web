@@ -44,6 +44,7 @@ export interface NodeOption {
   text: string;
   nextNodeId: string;
   summary: string;
+  isHistorical?: boolean;
   effect?: NodeOptionEffect;
 }
 
@@ -57,6 +58,37 @@ export interface Node {
   historicalChoiceId?: string;
   endingKey?: string;
   unlockAchievementId?: string;
+  endingSubtitle?: string;
+  pathAppraisal?: string;
+  historicalRecord?: string;
+  aiCharacterInsight?: string;
+}
+
+export interface StoryTreeOption {
+  optionId: string;
+  text: string;
+  nextNodeId: string;
+  isHistorical: boolean;
+  summary?: string;
+  effect?: NodeOptionEffect;
+}
+
+export interface StoryTreeNode {
+  id: string;
+  chapter: string;
+  text: string;
+  options: StoryTreeOption[];
+  endingKey?: string;
+  endingSubtitle?: string;
+  pathAppraisal?: string;
+  historicalRecord?: string;
+  aiCharacterInsight?: string;
+  unlockAchievementId?: string;
+}
+
+export interface StoryTree {
+  startNodeId: string;
+  nodes: Record<string, StoryTreeNode>;
 }
 
 export interface Story {
@@ -109,6 +141,7 @@ export interface StoryFixture {
   story: Story;
   characters: Character[];
   nodes: Node[];
+  storyTree?: StoryTree;
   initialGraphData: GraphData;
   keywords: string[];
 }
@@ -142,11 +175,34 @@ export type StoryChoiceType = "historical" | "fictional";
 
 export interface StoryPathRecord {
   order: number;
+  nodeId?: string;
+  nodeTitle?: string;
   context: string;
   choice: string;
   choiceType: StoryChoiceType;
+  isHistorical?: boolean;
+  nextNodeId?: string;
   realConsequence?: string;
   ifEnding?: string;
+}
+
+export interface FavoriteHistoricalBackground {
+  id: string;
+  title: string;
+  characterName: string;
+  era: string;
+  background: string;
+  historicalChoice?: string;
+  fictionalPrompt?: string;
+  realConsequence?: string;
+  historicalRecord?: string;
+  historicalInsight?: string;
+  pathSimulation?: string;
+  pathAppraisal?: string;
+  sourceTitle?: string;
+  sourceUrl?: string;
+  note?: string;
+  createdAt: string;
 }
 
 export interface StoryState {

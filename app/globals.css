@@ -236,6 +236,234 @@ a {
   transform: scale(1.05);
 }
 
+.favorites-overlay {
+  inset: 0;
+  position: fixed;
+  z-index: 1800;
+}
+
+.favorites-backdrop {
+  background: rgba(40, 35, 30, 0.32);
+  border: 0;
+  cursor: pointer;
+  inset: 0;
+  position: absolute;
+}
+
+.favorites-panel {
+  background: rgba(250, 248, 243, 0.96);
+  border-left: 1px solid var(--border-light);
+  bottom: 0;
+  box-shadow: -20px 0 60px rgba(30, 28, 24, 0.16);
+  display: flex;
+  flex-direction: column;
+  max-width: 980px;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(100%, 980px);
+}
+
+.favorites-header {
+  align-items: center;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  padding: 28px 32px 24px;
+}
+
+.favorites-kicker {
+  color: #355c7d;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  margin-bottom: 6px;
+}
+
+.favorites-title {
+  font-family: "ZCOOL XiaoWei", serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.favorites-close {
+  align-items: center;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  font-size: 26px;
+  height: 40px;
+  justify-content: center;
+  line-height: 1;
+  transition: all 0.2s;
+  width: 40px;
+}
+
+.favorites-close:hover {
+  border-color: #355c7d;
+  color: #355c7d;
+}
+
+.favorites-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 340px 1fr;
+  min-height: 0;
+}
+
+.favorites-list {
+  border-right: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+.favorite-list-item {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  transition: all 0.2s;
+}
+
+.favorite-list-item.active {
+  border-color: #355c7d;
+  box-shadow: 0 10px 26px rgba(53, 92, 125, 0.14);
+}
+
+.favorite-select {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  text-align: left;
+}
+
+.favorite-item-title {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.favorite-item-meta {
+  color: #7c5f46;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.favorite-item-excerpt {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow: hidden;
+}
+
+.favorite-remove {
+  align-self: start;
+  background: rgba(139, 61, 61, 0.08);
+  border: 1px solid rgba(139, 61, 61, 0.16);
+  border-radius: 999px;
+  color: #8b3d3d;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 5px 12px;
+  transition: all 0.2s;
+}
+
+.favorite-remove:hover {
+  background: rgba(139, 61, 61, 0.14);
+}
+
+.favorites-empty,
+.favorite-detail-empty {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.9;
+  padding: 24px;
+}
+
+.favorite-detail {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 30px 36px 40px;
+}
+
+.favorite-detail-head {
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 24px;
+  padding-bottom: 22px;
+}
+
+.favorite-detail-head h3 {
+  font-family: "ZCOOL XiaoWei", serif;
+  font-size: 30px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+
+.favorite-detail-head p:last-child {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.favorite-section {
+  margin-bottom: 24px;
+}
+
+.favorite-section h4,
+.favorite-note-section label {
+  color: var(--text-primary);
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+
+.favorite-section p {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 2;
+  margin-bottom: 10px;
+  white-space: pre-line;
+}
+
+.favorite-note {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  color: var(--text-primary);
+  line-height: 1.8;
+  min-height: 120px;
+  outline: none;
+  padding: 14px 16px;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.favorite-note:focus {
+  border-color: #355c7d;
+  box-shadow: 0 0 0 3px rgba(53, 92, 125, 0.12);
+}
+
 .hero {
   align-items: center;
   display: flex;
@@ -534,6 +762,7 @@ a {
   background: rgba(245, 242, 237, 0.95);
   border-bottom: 1px solid var(--border-light);
   display: flex;
+  gap: 18px;
   justify-content: space-between;
   left: 0;
   padding: 20px 48px;
@@ -543,10 +772,42 @@ a {
   z-index: 100;
 }
 
+.sim-header-left {
+  align-items: center;
+  display: flex;
+  gap: 18px;
+  min-width: 0;
+}
+
+.sim-exit-btn {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--border-light);
+  border-radius: 999px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 500;
+  height: 34px;
+  justify-content: center;
+  letter-spacing: 0.08em;
+  padding: 0 16px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.sim-exit-btn:hover {
+  background: white;
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
 .sim-title {
   font-family: "ZCOOL XiaoWei", serif;
   font-size: 20px;
   letter-spacing: 0.1em;
+  white-space: nowrap;
 }
 
 .sim-progress {
@@ -653,6 +914,14 @@ a {
   padding: 48px;
 }
 
+.story-card-head,
+.ending-card-heading {
+  align-items: flex-start;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+}
+
 .story-chapter {
   color: var(--accent-blue);
   font-size: 12px;
@@ -660,6 +929,38 @@ a {
   letter-spacing: 0.2em;
   margin-bottom: 20px;
   text-transform: uppercase;
+}
+
+.story-favorite-btn {
+  background: rgba(53, 92, 125, 0.08);
+  border: 1px solid rgba(53, 92, 125, 0.18);
+  border-radius: 999px;
+  color: #355c7d;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  padding: 10px 14px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.story-favorite-btn:hover {
+  background: rgba(53, 92, 125, 0.14);
+  transform: translateY(-1px);
+}
+
+.story-favorite-btn.active {
+  background: #355c7d;
+  border-color: #355c7d;
+  color: white;
+}
+
+.story-favorite-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .story-text {
@@ -792,6 +1093,14 @@ a {
   font-weight: 400;
   gap: 10px;
   margin-bottom: 20px;
+}
+
+.ending-card-heading {
+  margin-bottom: 20px;
+}
+
+.ending-card-heading .ending-card-title {
+  margin-bottom: 0;
 }
 
 .ending-kicker {
@@ -1174,6 +1483,16 @@ a {
   .demo-grid {
     grid-template-columns: 1fr;
   }
+
+  .favorites-body {
+    grid-template-columns: 1fr;
+  }
+
+  .favorites-list {
+    border-bottom: 1px solid var(--border-light);
+    border-right: 0;
+    max-height: 38vh;
+  }
 }
 
 @media (max-width: 720px) {
@@ -1206,6 +1525,31 @@ a {
     padding: 28px 22px;
   }
 
+  .favorites-header,
+  .favorite-detail {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .favorites-list {
+    padding: 18px 20px;
+  }
+
+  .favorites-title,
+  .favorite-detail-head h3 {
+    font-size: 24px;
+  }
+
+  .story-card-head,
+  .ending-card-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .story-favorite-btn {
+    align-self: flex-start;
+  }
+
   .input-wrapper,
   .ending-actions,
   .opinion-actions {
@@ -1226,6 +1570,21 @@ a {
     align-items: flex-end;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .sim-header-left {
+    gap: 10px;
+  }
+
+  .sim-title {
+    font-size: 17px;
+    letter-spacing: 0.04em;
+  }
+
+  .sim-exit-btn {
+    height: 32px;
+    letter-spacing: 0;
+    padding: 0 12px;
   }
 
   .sim-progress-bar {
