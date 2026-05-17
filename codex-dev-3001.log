@@ -1,0 +1,62 @@
+   ▲ Next.js 15.5.18
+   - Local:        http://127.0.0.1:3001
+   - Network:      http://127.0.0.1:3001
+   - Environments: .env.local
+
+ ✓ Starting...
+ ✓ Ready in 5.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 1578ms (557 modules)
+ GET / 200 in 2330ms
+ GET / 200 in 300ms
+ GET / 200 in 79ms
+ GET / 200 in 56ms
+ GET / 200 in 57ms
+ ✓ Compiled in 444ms (557 modules)
+ ✓ Compiled in 372ms (557 modules)
+ ✓ Compiled in 389ms (557 modules)
+ ✓ Compiled in 487ms (557 modules)
+ ✓ Compiled in 578ms (557 modules)
+ ✓ Compiled in 890ms (572 modules)
+ GET / 200 in 127ms
+ GET / 200 in 197ms
+ ✓ Compiled /api/parse-story in 451ms (580 modules)
+ POST /api/parse-story 200 in 2620ms
+ ✓ Compiled /api/generate-ending in 157ms (582 modules)
+ POST /api/generate-ending 200 in 3017ms
+ ✓ Compiled /api/historical-appraisal in 127ms (584 modules)
+ POST /api/historical-appraisal 200 in 4268ms
+ GET / 200 in 190ms
+ POST /api/parse-story 200 in 2027ms
+ ✓ Compiled in 556ms (558 modules)
+ ✓ Compiled in 263ms (558 modules)
+ ✓ Compiled in 220ms (558 modules)
+ ✓ Compiled in 132ms (558 modules)
+ ✓ Compiled in 334ms (558 modules)
+ ✓ Compiled in 219ms (558 modules)
+ GET / 200 in 166ms
+ ✓ Compiled /api/parse-story in 240ms (348 modules)
+ POST /api/parse-story 200 in 2349ms
+ ✓ Compiled /api/generate-ending in 77ms (350 modules)
+ POST /api/generate-ending 200 in 1983ms
+ ✓ Compiled /api/historical-appraisal in 95ms (352 modules)
+ POST /api/historical-appraisal 200 in 3743ms
+ ✓ Compiled in 243ms (558 modules)
+ ✓ Compiled in 232ms (558 modules)
+ ✓ Compiled in 160ms (558 modules)
+ ✓ Compiled in 299ms (558 modules)
+ ✓ Compiled in 177ms (558 modules)
+ ✓ Compiled /_not-found in 473ms (563 modules)
+ ✓ Compiled /_error in 271ms (910 modules)
+ GET / 500 in 3832ms
+ ○ Compiling /_not-found ...
+ ✓ Compiled /_not-found in 844ms (910 modules)
+ GET / 200 in 674ms
+ GET / 200 in 108ms
+ ✓ Compiled in 548ms (910 modules)
+ ✓ Compiled in 359ms (903 modules)
+ ✓ Compiled in 596ms (903 modules)
+ ✓ Compiled in 568ms (905 modules)
+ ✓ Compiled in 619ms (920 modules)
+ GET / 200 in 172ms
+[?25h
